@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Gen Z Photobooth ✨</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ Gen Z Photobooth ✨</h1>
+            <p class="subtitle">Ambil foto keren dengan filter, stiker, dan efek spesial!</p>
+        </header>
+        
+        <div class="photobooth-container">
+            <div class="camera-view">
+                <video id="video" autoplay playsinline></video>
+                <div class="overlay-container" id="overlayContainer"></div>
+                <div class="flash" id="flash"></div>
+            </div>
+            
+            <div class="canvas-container">
+                <canvas id="canvas"></canvas>
+            </div>
+            
+            <div class="timer" id="timer">3</div>
+            
+            <div class="controls">
+                <button class="btn btn-primary" id="captureBtn">
+                    <span>📸</span> Ambil Foto
+                </button>
+                <button class="btn btn-secondary" id="retakeBtn">
+                    <span>🔄</span> Ulangi
+                </button>
+                <button class="btn btn-accent" id="downloadBtn">
+                    <span>💾</span> Download
+                </button>
+            </div>
+            
+            <div class="effects-panel">
+                <div class="panel-section">
+                    <div class="panel-title">
+                        <span>🎨</span> Filter
+                    </div>
+                    <div class="filters">
+                        <button class="filter-btn active" data-filter="normal">
+                            <div class="filter-preview" style="background: linear-gradient(45deg, #ff4081, #6a11cb);"></div>
+                            Normal
+                        </button>
+                        <button class="filter-btn" data-filter="vintage">
+                            <div class="filter-preview" style="background: linear-gradient(45deg, #8B4513, #D2691E);"></div>
+                            Vintage
+                        </button>
+                        <button class="filter-btn" data-filter="bw">
+                            <div class="filter-preview" style="background: linear-gradient(45deg, #333, #999);"></div>
+                            B&W
+                        </button>
+                        <button class="filter-btn" data-filter="cool">
+                            <div class="filter-preview" style="background: linear-gradient(45deg, #1E90FF, #00CED1);"></div>
+                            Cool
+                        </button>
+                        <button class="filter-btn" data-filter="warm">
+                            <div class="filter-preview" style="background: linear-gradient(45deg, #FF4500, #FFA500);"></div>
+                            Warm
+                        </button>
+                        <button class="filter-btn" data-filter="pop">
+                            <div class="filter-preview" style="background: linear-gradient(45deg, #FF1493, #FFD700);"></div>
+                            Pop
+                        </button>
+                        <button class="filter-btn" data-filter="dramatic">
+                            <div class="filter-preview" style="background: linear-gradient(45deg, #4B0082, #8A2BE2);"></div>
+                            Dramatic
+                        </button>
+                        <button class="filter-btn" data-filter="pastel">
+                            <div class="filter-preview" style="background: linear-gradient(45deg, #FFB6C1, #87CEEB);"></div>
+                            Pastel
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="panel-section">
+                    <div class="panel-title">
+                        <span>⭐</span> Stiker
+                    </div>
+                    <div class="stickers">
+                        <button class="sticker-btn" data-sticker="😎">😎</button>
+                        <button class="sticker-btn" data-sticker="❤️">❤️</button>
+                        <button class="sticker-btn" data-sticker="✨">✨</button>
+                        <button class="sticker-btn" data-sticker="🔥">🔥</button>
+                        <button class="sticker-btn" data-sticker="🌟">🌟</button>
+                        <button class="sticker-btn" data-sticker="💫">💫</button>
+                        <button class="sticker-btn" data-sticker="🎉">🎉</button>
+                        <button class="sticker-btn" data-sticker="🦄">🦄</button>
+                    </div>
+                </div>
+                
+                <div class="panel-section">
+                    <div class="panel-title">
+                        <span>🖼️</span> Frame
+                    </div>
+                    <div class="frames">
+                        <button class="frame-btn active" data-frame="none">
+                            <div style="width:100%;height:100%;background:linear-gradient(45deg, #ff4081, #6a11cb);border-radius:5px;"></div>
+                        </button>
+                        <button class="frame-btn" data-frame="polaroid">
+                            <div style="width:100%;height:100%;background:white;border-radius:2px;display:flex;align-items:center;justify-content:center;color:black;font-size:12px;">POLAROID</div>
+                        </button>
+                        <button class="frame-btn" data-frame="instagram">
+                            <div style="width:100%;height:100%;background:linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);border-radius:10px;"></div>
+                        </button>
+                        <button class="frame-btn" data-frame="gold">
+                            <div style="width:100%;height:100%;background:linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);border-radius:5px;"></div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3><span>💡</span> Cara menggunakan:</h3>
+            <ol>
+                <li>Klik "Izinkan" untuk mengakses kamera</li>
+                <li>Pilih filter, stiker, atau frame yang diinginkan</li>
+                <li>Seret stiker ke posisi yang diinginkan</li>
+                <li>Klik "Ambil Foto" dan pose saat hitungan mundur</li>
+                <li>Lihat hasilnya, lalu download atau ambil foto lagi</li>
+            </ol>
+        </div>
+        
+        <h2 style="margin: 30px 0 15px 0;">📁 Galeri Foto</h2>
+        <div class="gallery" id="gallery"></div>
+    </div>
+
+    <script src="js/photobooth.js"></script>
+</body>
+</html>
